@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Referral</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">✚ Refer or Retain</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="result.html">Assessment Result</a>
+        </nav>
+    </header>
+
+    <main class="assessment-container">
+
+        <h2>Hospital Referral</h2>
+        <p>Select a receiving hospital and prepare a referral summary.</p>
+        <p>Demonstration only — fictional hospital data.</p>
+
+        <h3>Patient Information</h3>
+
+        <p>Name: <strong id="refName"></strong></p>
+        <p>Age: <strong id="refAge"></strong></p>
+        <p>Symptoms: <strong id="refSymptoms"></strong></p>
+
+        <form id="referralForm">
+
+            <h3>Referral Reason</h3>
+
+            <textarea id="referralReason"
+                      placeholder="Enter the clinician's referral reason"
+                      required></textarea>
+
+            <h3>Select Receiving Hospital</h3>
+
+            <div class="hospital-card">
+
+                <h4>Demo General Hospital</h4>
+                <p>ICU, Oxygen, Emergency Care</p>
+
+                <label>
+                    <input type="radio" name="hospital"
+                           value="Demo General Hospital" required>
+                    Select Hospital
+                </label>
+
+            </div>
+
+            <div class="hospital-card">
+
+                <h4>Demo Multispeciality Hospital</h4>
+                <p>ICU, Laboratory, Emergency Care</p>
+
+                <label>
+                    <input type="radio" name="hospital"
+                           value="Demo Multispeciality Hospital">
+                    Select Hospital
+                </label>
+
+            </div>
+
+            <div class="hospital-card">
+
+                <h4>Demo Medical Centre</h4>
+                <p>Oxygen, Laboratory, Emergency Care</p>
+
+                <label>
+                    <input type="radio" name="hospital"
+                           value="Demo Medical Centre">
+                    Select Hospital
+                </label>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Generate Referral Summary
+            </button>
+
+        </form>
+
+        <section id="referralSummary" hidden>
+
+            <h3>Referral Summary</h3>
+
+            <div class="decision-box">
+
+                <p>Patient: <strong id="summaryName"></strong></p>
+                <p>Hospital: <strong id="summaryHospital"></strong></p>
+                <p>Reason: <strong id="summaryReason"></strong></p>
+                <p>Status: Demo referral draft prepared</p>
+
+            </div>
+
+            <button class="submit-btn" onclick="window.print()">
+                Print Referral Summary
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>Refer or Retain | Healthcare Prototype</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

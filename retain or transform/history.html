@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">✚ Refer or Retain</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="assessment.html">New Assessment</a>
+            <a href="history.html">Patient History</a>
+        </nav>
+    </header>
+
+    <main class="assessment-container">
+
+        <h2>Patient History</h2>
+        <p>View and manage patient assessment records.</p>
+        <p>Demonstration data only.</p>
+
+        <div class="history-stats">
+
+            <div class="vital-card">
+                <p>Total Patients</p>
+                <h2 id="totalPatients">0</h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Retained Patients</p>
+                <h2 id="retainedPatients">0</h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Referred Patients</p>
+                <h2 id="referredPatients">0</h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Pending Decisions</p>
+                <h2 id="pendingPatients">0</h2>
+            </div>
+
+        </div>
+
+        <h3>Patient Records</h3>
+
+        <input type="text" id="searchPatient"
+               placeholder="Search patient by name...">
+
+        <p id="historyMessage"></p>
+
+        <div class="table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Symptoms</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable"></tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+    <footer>Refer or Retain | Healthcare Prototype</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

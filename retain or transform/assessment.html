@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">✚ Refer or Retain</div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="assessment-container">
+
+        <h2>Patient Assessment</h2>
+        <p>Enter patient information and clinical details.</p>
+        <p>Prototype only. Use fictional patient data.</p>
+
+        <form id="assessmentForm">
+
+            <h3>01 — Patient Information</h3>
+
+            <label for="patientName">Patient Name</label>
+            <input type="text" id="patientName"
+                   placeholder="Enter patient name" required>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="age">Age</label>
+                    <input type="number" id="age"
+                           min="0" max="120" required>
+                </div>
+
+                <div>
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label for="symptoms">Symptoms</label>
+            <textarea id="symptoms"
+                      placeholder="Describe symptoms"
+                      required></textarea>
+
+            <h3>02 — Vital Signs</h3>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="bp">Blood Pressure (mmHg)</label>
+                    <input type="text" id="bp"
+                           placeholder="120/80">
+                </div>
+
+                <div>
+                    <label for="heartRate">Heart Rate (bpm)</label>
+                    <input type="number" id="heartRate"
+                           placeholder="Enter heart rate">
+                </div>
+
+                <div>
+                    <label for="spo2">Oxygen Saturation (%)</label>
+                    <input type="number" id="spo2"
+                           min="0" max="100"
+                           placeholder="Enter SpO2">
+                </div>
+
+                <div>
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature"
+                           step="0.1"
+                           placeholder="Enter temperature">
+                </div>
+
+            </div>
+
+            <h3>03 — Available Facilities</h3>
+
+            <div class="facility-list">
+
+                <label>
+                    <input type="checkbox" value="Oxygen Support">
+                    Oxygen Support
+                </label>
+
+                <label>
+                    <input type="checkbox" value="ICU">
+                    ICU
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Emergency Doctor">
+                    Emergency Doctor
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Laboratory">
+                    Laboratory
+                </label>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Generate Assessment
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer>Refer or Retain | Healthcare Prototype</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">✚ Refer or Retain</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="assessment.html">New Assessment</a>
+        </nav>
+    </header>
+
+    <main class="assessment-container">
+
+        <h2>Assessment Result</h2>
+        <p>Patient summary and clinical decision support</p>
+        <p>Demonstration only — not for clinical use.</p>
+
+        <h3>Patient Summary</h3>
+
+        <p>Name: <strong id="rName"></strong></p>
+        <p>Age: <strong id="rAge"></strong></p>
+        <p>Gender: <strong id="rGender"></strong></p>
+        <p>Symptoms: <strong id="rSymptoms"></strong></p>
+
+        <h3>Vital Signs</h3>
+
+        <div class="form-grid">
+
+            <div class="vital-card">
+                <p>Blood Pressure</p>
+                <h2 id="rBP"></h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Heart Rate</p>
+                <h2 id="rHeart"></h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Oxygen Saturation</p>
+                <h2 id="rSpo2"></h2>
+            </div>
+
+            <div class="vital-card">
+                <p>Temperature</p>
+                <h2 id="rTemp"></h2>
+            </div>
+
+        </div>
+
+        <h3>Available Facilities</h3>
+        <p id="rFacilities"></p>
+
+        
+<h3>Explainable Decision Support</h3>
+
+<div class="decision-box">
+
+    <h2 id="assessmentStatus">
+        Awaiting Clinical Review
+    </h2>
+
+    <h4>Assessment Findings</h4>
+    <ul id="assessmentFindings">
+        <li>Checking patient information...</li>
+    </ul>
+
+    <h4>Missing Information</h4>
+    <ul id="missingInformation">
+        <li>Checking assessment completeness...</li>
+    </ul>
+
+    <h4>Facility Availability</h4>
+    <p id="facilityStatus">Checking facilities...</p>
+
+    <h4>Recommended Next Action</h4>
+    <p id="nextAction">
+        Doctor's clinical review required.
+    </p>
+
+    <p class="clinical-note">
+        This system supports clinical review.
+        The final decision must be made by a qualified doctor.
+    </p>
+
+</div>
+
+
+        <h3>Doctor's Decision (Demo)</h3>
+
+        <div class="form-grid">
+
+            <button class="retain-btn" onclick="retainPatient()">
+                Retain Patient
+            </button>
+
+            <button class="refer-btn" onclick="referPatient()">
+                Refer Patient
+            </button>
+
+        </div>
+
+        <p id="decisionMessage"></p>
+
+    </main>
+
+    <footer>Refer or Retain | Healthcare Prototype</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
