@@ -18,8 +18,9 @@
 
     <main class="assessment-container">
 
-        <h2>Patient Assessment</h2>
-        <p>Enter patient information and clinical details.</p>
+        <h2>Rapid Head Injury Assessment</h2>
+<p>Road Accident Victim — Emergency Care</p>
+<p>Assessment target: 30 seconds</p>
         <p>Prototype only. Use fictional patient data.</p>
 
         <form id="assessmentForm">
@@ -56,8 +57,59 @@
                       placeholder="Describe symptoms"
                       required></textarea>
 
-            <h3>02 — Vital Signs</h3>
+<h3>Head Injury Assessment</h3>
 
+<label for="gcs">Glasgow Coma Scale (GCS)</label>
+
+<select id="gcs" required>
+    <option value="">Select recorded GCS</option>
+    <option value="15">15</option>
+    <option value="14">14</option>
+    <option value="13">13</option>
+    <option value="12">12</option>
+    <option value="11">11</option>
+    <option value="10">10</option>
+    <option value="9">9</option>
+    <option value="8">8</option>
+    <option value="7">7</option>
+    <option value="6">6</option>
+    <option value="5">5</option>
+    <option value="4">4</option>
+    <option value="3">3</option>
+    <option value="Unknown">Not recorded</option>
+</select>
+
+<label for="pupils">Pupil Response</label>
+
+<select id="pupils" required>
+    <option value="">Select response</option>
+    <option>Both reactive</option>
+    <option>One non-reactive</option>
+    <option>Both non-reactive</option>
+    <option>Not assessed</option>
+</select>
+
+<label for="ctStatus">CT Scan Status</label>
+
+<select id="ctStatus" required>
+    <option value="">Select CT status</option>
+    <option>Completed</option>
+    <option>Not completed</option>
+    <option>Not available</option>
+</select>
+
+<label for="ctNotes">CT Report Notes (Optional)</label>
+
+<textarea id="ctNotes"
+          placeholder="Enter fictional CT report details">
+</textarea>
+
+<label for="ctImage">Attach Sample CT Image</label>
+
+<input type="file" id="ctImage"
+       accept="image/png,image/jpeg">
+
+<small>Demo attachment selection only. Do not upload real patient images.</small>
             <div class="form-grid">
 
                 <div>
@@ -115,7 +167,7 @@
             </div>
 
             <button type="submit" class="submit-btn">
-                Generate Assessment
+                Submit for Clinical Review
             </button>
 
         </form>

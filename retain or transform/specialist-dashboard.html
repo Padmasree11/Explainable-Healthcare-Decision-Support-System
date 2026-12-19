@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurosurgeon Dashboard</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ Refer-or-Retain</h2>
+    <a href="login.html">Logout</a>
+</header>
+
+<main class="dashboard">
+
+    <h1>On-call Neurosurgeon Dashboard</h1>
+    <p>Remote head injury case review</p>
+    <small>Fictional case — Frontend demonstration</small>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Pending Cases</p>
+            <h1>1</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Response Target</p>
+            <h1>10 min</h1>
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Incoming Case — RR001</h2>
+
+        <p>Hospital: Demo District Government Hospital</p>
+        <p>Patient: Fictional Patient A</p>
+        <p>Age: 35</p>
+        <p>Incident: Road traffic accident</p>
+        <p>GCS: Recorded in sample assessment</p>
+        <p>Pupil Response: Sample observation</p>
+        <p>CT Status: Awaiting review</p>
+
+        <h3>Specialist Instructions</h3>
+
+        <textarea id="instructions"
+                  placeholder="Enter fictional specialist response">
+        </textarea>
+
+        <div class="action-grid">
+
+            <button class="primary-btn"
+                    onclick="respond('Retain')">
+                1 — Retain
+            </button>
+
+            <button class="danger-btn"
+                    onclick="respond('Transfer')">
+                2 — Transfer
+            </button>
+
+            <button class="primary-btn"
+                    onclick="respond('Resource Support')">
+                3 — Send Resource / Guidance
+            </button>
+
+        </div>
+
+        <p id="responseMessage"></p>
+
+    </section>
+
+</main>
+
+<script>
+    function respond(decision) {
+
+        const notes =
+            document.getElementById("instructions").value.trim();
+
+        if (!notes) {
+            alert("Enter fictional specialist instructions.");
+            return;
+        }
+
+        const response = {
+            caseId: "RR001",
+            decision: decision,
+            instructions: notes,
+            time: new Date().toLocaleString()
+        };
+
+        localStorage.setItem(
+            "demoSpecialistResponse",
+            JSON.stringify(response)
+        );
+
+        document.getElementById("responseMessage").textContent =
+            "Demo response saved: " + decision +
+            " | " + response.time;
+    }
+</script>
+
+</body>
+</html>

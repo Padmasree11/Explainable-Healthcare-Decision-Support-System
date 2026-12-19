@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiving Hospital Dashboard</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ Refer or Retain</h2>
+    <a href="login.html">Logout</a>
+</header>
+
+<main class="dashboard">
+
+    <h1>Receiving Hospital Dashboard</h1>
+    <p>Manage incoming patient referrals.</p>
+    <small>Fictional demonstration data</small>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Available Beds</p>
+            <h1 id="bedCount">15</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>ICU Beds</p>
+            <h1 id="icuCount">4</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Incoming Referrals</p>
+            <h1>3</h1>
+        </div>
+    </div>
+
+    <section class="panel">
+
+        <h2>Update Hospital Availability</h2>
+
+        <form onsubmit="updateAvailability(event)">
+
+            <label>Available Beds</label>
+            <input type="number" id="beds" min="0" value="15" required>
+
+            <label>Available ICU Beds</label>
+            <input type="number" id="icu" min="0" value="4" required>
+
+            <button class="primary-btn">Update Availability</button>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Incoming Referral Request</h2>
+
+        <p>Patient ID: P001</p>
+        <p>From: Demo Primary Hospital</p>
+        <p>Status: <strong id="referralStatus">Pending</strong></p>
+
+        <label>Response Notes</label>
+        <textarea id="hospitalReason" placeholder="Enter response notes"></textarea>
+
+        <div class="action-grid">
+
+            <button class="primary-btn" onclick="respondReferral('Accepted')">
+                Accept Referral
+            </button>
+
+            <button class="danger-btn" onclick="respondReferral('Declined')">
+                Decline Referral
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="roles.js"></script>
+</body>
+</html>

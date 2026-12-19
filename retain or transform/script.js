@@ -34,7 +34,10 @@ if (assessmentForm) {
             bp: document.getElementById("bp").value,
             heartRate: document.getElementById("heartRate").value,
             spo2: document.getElementById("spo2").value,
-            temperature: document.getElementById("temperature").value,
+            gcs: document.getElementById("gcs")?.value || "",
+pupils: document.getElementById("pupils")?.value || "",
+ctStatus: document.getElementById("ctStatus")?.value || "",
+ctNotes: document.getElementById("ctNotes")?.value || "",
             facilities: Array.from(
                 document.querySelectorAll(".facility-list input:checked")
             ).map(item => item.value)
@@ -354,15 +357,18 @@ if (document.getElementById("assessmentFindings")) {
     if (patientData) {
 
         const fields = {
-            name: "Patient name",
-            age: "Age",
-            gender: "Gender",
-            symptoms: "Symptoms",
-            bp: "Blood pressure",
-            heartRate: "Heart rate",
-            spo2: "Oxygen saturation",
-            temperature: "Temperature"
-        };
+    name: "Patient name",
+    age: "Age",
+    gender: "Gender",
+    symptoms: "Symptoms",
+    bp: "Blood pressure",
+    heartRate: "Heart rate",
+    spo2: "Oxygen saturation",
+    temperature: "Temperature",
+    gcs: "Glasgow Coma Scale",
+    pupils: "Pupil response",
+    ctStatus: "CT scan status"
+};
 
         let missingCount = 0;
 

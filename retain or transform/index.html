@@ -1,77 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Refer or Retain</title>
+    <title>Refer-or-Retain</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo">✚ Refer or Retain</div>
+<header>
+    <div class="logo">✚ Refer-or-Retain</div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#about">About</a>
-            <a href="history.html">Patient History</a>
-            <a href="#features">Features</a>
-            <button onclick="changeLanguage()">EN / தமிழ்</button>
-        </nav>
-    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="login.html">Login</a>
+        <button onclick="switchLanguage()">EN / தமிழ்</button>
+    </nav>
+</header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <span class="tag">Smart Healthcare Support</span>
+<section class="hero">
+    <div class="hero-content">
 
-            <h1 id="heading">Right Care.<br>Right Place.<br>Right Time.</h1>
+        <span class="tag">
+            IIT Madras CoERS Road Safety Hackathon 2027
+        </span>
 
-            <p id="description">
-                A clinical decision support platform that helps
-                healthcare professionals assess patients and make
-                informed referral decisions.
-            </p>
+        <h1 id="heading">
+            A Specialist Decision Before the Patient Moves.
+        </h1>
 
-            <a href="assessment.html" class="btn" id="start">
-                Start Assessment
-            </a>
+        <p id="description">
+            Reducing unnecessary hospital transfers and delays
+            in specialist care for road accident victims
+            with head injuries.
+        </p>
+
+        <a href="login.html" class="btn" id="start">
+            Access Healthcare Portal
+        </a>
+
+        <p>Theme 3 — Emergency Care that Saves Crash Victims</p>
+
+    </div>
+
+    <div class="hero-image">✚</div>
+</section>
+
+<section id="about">
+
+    <h2>Why Refer-or-Retain?</h2>
+
+    <p>
+        Road accident victims may lose critical time
+        due to unnecessary hospital transfers.
+        Our platform connects duty doctors with
+        on-call neurosurgeons to support referral decisions.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <h2>30 Seconds</h2>
+            <p>Rapid assessment target</p>
         </div>
 
-        <div class="hero-image">✚</div>
-    </section>
-
-    <section id="about">
-        <h2>About Our Platform</h2>
-        <p>Supporting healthcare professionals in deciding
-           whether patients require referral or local care.</p>
-    </section>
-
-    <section id="features">
-        <h2>Our Features</h2>
-
-        <div class="features">
-            <div class="card">
-                <h3>Patient Assessment</h3>
-                <p>Collect essential patient information.</p>
-            </div>
-
-            <div class="card">
-                <h3>Decision Support</h3>
-                <p>Support informed clinical decisions.</p>
-            </div>
-
-            <div class="card">
-                <h3>Hospital Referral</h3>
-                <p>Organize patient referral information.</p>
-            </div>
+        <div class="card">
+            <h2>10 Minutes</h2>
+            <p>Specialist response target</p>
         </div>
-    </section>
 
-    <footer>
-        Refer or Retain | Healthcare Prototype
-    </footer>
+        <div class="card">
+            <h2>24/7</h2>
+            <p>Proposed specialist network</p>
+        </div>
 
-    <script src="script.js"></script>
+    </div>
+
+</section>
+
+<section id="features">
+
+    <h2>Our Features</h2>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Rapid Head Injury Assessment</h3>
+            <p>Collect five essential clinical inputs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Neurosurgeon Consultation</h3>
+            <p>Request a remote specialist opinion.</p>
+        </div>
+
+        <div class="card">
+            <h3>Refer or Retain</h3>
+            <p>Display authorised specialist decisions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Automatic Escalation</h3>
+            <p>Proposed backup specialist notification.</p>
+        </div>
+
+        <div class="card">
+            <h3>SMS and Offline Support</h3>
+            <p>Proposed support for weak network areas.</p>
+        </div>
+
+        <div class="card">
+            <h3>Hospital Coordination</h3>
+            <p>Receiving hospital availability and pre-alerts.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>How It Works</h2>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>01 — Assess</h3>
+            <p>Duty doctor records head injury details.</p>
+        </div>
+
+        <div class="card">
+            <h3>02 — Consult</h3>
+            <p>Neurosurgeon reviews the submitted case.</p>
+        </div>
+
+        <div class="card">
+            <h3>03 — Decide</h3>
+            <p>Retain, Transfer or Request Resources.</p>
+        </div>
+
+        <div class="card">
+            <h3>04 — Coordinate</h3>
+            <p>Hospital receives the referral pre-alert.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Refer-or-Retain | Road Safety Hackathon 2027
+    <p>Demonstration prototype — Not for clinical use.</p>
+</footer>
+
+<script>
+    let tamil = false;
+
+    function switchLanguage() {
+        tamil = !tamil;
+
+        document.getElementById("heading").textContent =
+            tamil
+            ? "நோயாளியை மாற்றுவதற்கு முன் நிபுணரின் முடிவு"
+            : "A Specialist Decision Before the Patient Moves.";
+
+        document.getElementById("description").textContent =
+            tamil
+            ? "சாலை விபத்தில் தலையில் காயமடைந்தவர்களுக்கு விரைவான நிபுணர் ஆலோசனை."
+            : "Reducing unnecessary hospital transfers and delays in specialist care for road accident victims with head injuries.";
+
+        document.getElementById("start").textContent =
+            tamil
+            ? "மருத்துவ சேவை தளம்"
+            : "Access Healthcare Portal";
+    }
+</script>
+
 </body>
 </html>

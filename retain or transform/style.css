@@ -420,3 +420,43 @@ footer {
     font-size: 14px;
     margin-top: 20px;
 }
+.consultation-box {
+    background: #e9f7f4;
+    border: 1px solid #b8dcd5;
+    border-left: 5px solid #087f73;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.consult-btn {
+    background: #087f73;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.consult-btn:disabled {
+    background: #829c97;
+    cursor: not-allowed;
+}
+
+#consultTimer {
+    font-size: 38px;
+    color: #087f73;
+    text-align: center;
+}
+
+#consultMessage {
+    font-weight: bold;
+    color: #087f73;
+}
+
+#consultStatus {
+    color: #a56b12;
+}

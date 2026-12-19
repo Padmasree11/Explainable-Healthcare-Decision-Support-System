@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Login</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ Refer-or-Retain</h2>
+    <a href="index.html">Home</a>
+</header>
+
+<main class="dashboard">
+
+    <h1>Healthcare Portal</h1>
+    <p>Select your professional role.</p>
+    <small>Demo access — No real authentication</small>
+
+    <div class="dashboard-grid">
+
+        <button class="feature-card"
+                onclick="selectRole('Duty Doctor', 'duty-dashboard.html')">
+            <span>👨‍⚕️</span>
+            <h3>Duty Doctor</h3>
+            <p>Assess road accident victims.</p>
+        </button>
+
+        <button class="feature-card"
+                onclick="selectRole('Neurosurgeon', 'specialist-dashboard.html')">
+            <span>🧠</span>
+            <h3>Neurosurgeon</h3>
+            <p>Review and respond to cases.</p>
+        </button>
+
+        <button class="feature-card"
+                onclick="selectRole('Receiving Hospital', 'hospital-dashboard.html')">
+            <span>🏥</span>
+            <h3>Receiving Hospital</h3>
+            <p>Manage incoming transfers.</p>
+        </button>
+
+        <button class="feature-card"
+                onclick="selectRole('Administrator', 'admin-dashboard.html')">
+            <span>📊</span>
+            <h3>Administrator</h3>
+            <p>Monitor district road safety impact.</p>
+        </button>
+
+    </div>
+
+    <section class="panel" id="loginPanel" hidden>
+
+        <h2 id="roleTitle"></h2>
+
+        <form onsubmit="demoLogin(event)">
+
+            <label>Demo User ID</label>
+            <input type="text" required
+                   placeholder="Enter any fictional ID">
+
+            <button class="primary-btn">
+                Enter Demo Dashboard
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script>
+    let destination = "";
+
+    function selectRole(role, page) {
+        destination = page;
+
+        document.getElementById("roleTitle").textContent =
+            role + " Login";
+
+        document.getElementById("loginPanel").hidden = false;
+    }
+
+    function demoLogin(event) {
+        event.preventDefault();
+        window.location.href = destination;
+    }
+</script>
+
+</body>
+</html>

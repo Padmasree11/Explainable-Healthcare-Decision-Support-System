@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Safety Analytics</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ Refer-or-Retain</h2>
+    <a href="login.html">Logout</a>
+</header>
+
+<main class="dashboard">
+
+    <h1>District Road Safety Analytics</h1>
+
+    <p>Monitor emergency care and referral efficiency.</p>
+
+    <small>
+        Illustrative sample numbers — Not actual simulation results.
+    </small>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Example Crash Cases</p>
+            <h1>500</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Example Transfers Avoided</p>
+            <h1>150</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Example Hospital Hops Avoided</p>
+            <h1>210</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Example Specialist Alerts</p>
+            <h1>180</h1>
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Time to Definitive Care</h2>
+        <p>Illustrative comparison only</p>
+
+        <p>Existing System: 240 minutes</p>
+        <progress value="240" max="300"></progress>
+
+        <p>Refer-or-Retain: 120 minutes</p>
+        <progress value="120" max="300"></progress>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Referral Scenario Calculator</h2>
+
+        <label>Assumed unnecessary referral rate</label>
+
+        <select id="scenario" onchange="calculateScenario()">
+            <option value="30">30%</option>
+            <option value="50">50%</option>
+            <option value="70">70%</option>
+        </select>
+
+        <h3 id="scenarioResult"></h3>
+
+        <small>
+            Assumes 500 referrals for illustration.
+            This is not a measured impact or simulation result.
+        </small>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>District Specialist Roster</h2>
+
+        <p>Primary: Demo Neurosurgeon A</p>
+        <p>Backup: Demo Neurosurgeon B</p>
+        <p>Escalation Target: 10 minutes</p>
+
+    </section>
+
+    <div class="dashboard-grid">
+
+        <a class="feature-card" href="history.html">
+            <span>📁</span>
+            <h3>Case Records</h3>
+        </a>
+
+        <button class="feature-card"
+                onclick="exportSample()">
+            <span>📥</span>
+            <h3>Export Sample Analytics</h3>
+        </button>
+
+    </div>
+
+</main>
+
+<script>
+    function calculateScenario() {
+
+        const rate =
+            Number(document.getElementById("scenario").value);
+
+        const cases = 500 * rate / 100;
+
+        document.getElementById("scenarioResult").textContent =
+            cases + " potentially unnecessary referrals";
+    }
+
+    calculateScenario();
+
+    function exportSample() {
+
+        const csv =
+            "Metric,Illustrative Value\n" +
+            "Crash Cases,500\n" +
+            "Transfers Avoided,150\n" +
+            "Hospital Hops Avoided,210\n" +
+            "Specialist Alerts,180\n";
+
+        const file = new Blob([csv], {type: "text/csv"});
+        const url = URL.createObjectURL(file);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "sample-analytics.csv";
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

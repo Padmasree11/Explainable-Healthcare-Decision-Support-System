@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duty Doctor Dashboard</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ Refer-or-Retain</h2>
+    <a href="login.html">Logout</a>
+</header>
+
+<main class="dashboard">
+
+    <h1>Duty Doctor Dashboard</h1>
+    <p>District Hospital — Head Injury Emergency Care</p>
+    <small>Illustrative dashboard data</small>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Active Crash Cases</p>
+            <h1>4</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Awaiting Specialist Review</p>
+            <h1>2</h1>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Reviews</p>
+            <h1>8</h1>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <a class="feature-card" href="assessment.html">
+            <span>📋</span>
+            <h3>Rapid Head Injury Assessment</h3>
+            <p>Record essential clinical inputs.</p>
+        </a>
+
+        <a class="feature-card" href="result.html">
+            <span>🧠</span>
+            <h3>Specialist Review Status</h3>
+            <p>View assessment and review status.</p>
+        </a>
+
+        <a class="feature-card" href="referral.html">
+            <span>🏥</span>
+            <h3>Hospital Coordination</h3>
+            <p>Prepare referral information.</p>
+        </a>
+
+        <a class="feature-card" href="history.html">
+            <span>📁</span>
+            <h3>Case History</h3>
+            <p>View previous patient assessments.</p>
+        </a>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Specialist Network</h2>
+
+        <p>Primary Specialist: Demo Neurosurgeon A</p>
+        <p>Backup Specialist: Demo Neurosurgeon B</p>
+        <p>Response Target: 10 minutes</p>
+        <p>Network Status: <strong id="network"></strong></p>
+
+        <small>
+            Specialist availability and escalation
+            are demonstration features.
+        </small>
+
+    </section>
+
+</main>
+
+<script>
+    function updateNetwork() {
+        document.getElementById("network").textContent =
+            navigator.onLine ? "Online" : "Offline";
+    }
+
+    window.addEventListener("online", updateNetwork);
+    window.addEventListener("offline", updateNetwork);
+
+    updateNetwork();
+</script>
+
+</body>
+</html>

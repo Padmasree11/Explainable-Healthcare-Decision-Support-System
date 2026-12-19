@@ -55,8 +55,29 @@
             </div>
 
         </div>
+        <h3>Head Injury Assessment</h3>
+
+<div class="form-grid">
+
+    <div class="vital-card">
+        <p>GCS Score</p>
+        <h2 id="rGCS">--</h2>
+    </div>
+
+    <div class="vital-card">
+        <p>Pupil Response</p>
+        <h3 id="rPupils">--</h3>
+    </div>
+
+    <div class="vital-card">
+        <p>CT Scan Status</p>
+        <h3 id="rCT">--</h3>
+    </div>
+
+</div>
 
         <h3>Available Facilities</h3>
+
         <p id="rFacilities"></p>
 
         
@@ -93,7 +114,42 @@
 
 </div>
 
+<h3>Specialist Consultation</h3>
 
+<div class="consultation-box">
+
+    <h3>Remote Neurosurgeon Review</h3>
+
+    <p>
+        Request a specialist opinion before making
+        a patient transfer decision.
+    </p>
+
+    <p>
+        Status:
+        <strong id="consultStatus">Not requested</strong>
+    </p>
+
+    <h2 id="consultTimer">10:00</h2>
+
+    <button class="consult-btn"
+            id="consultButton"
+            onclick="requestSpecialist()">
+        Request Specialist Opinion
+    </button>
+
+    <p id="consultMessage"></p>
+
+    <a href="specialist-dashboard.html">
+        Open Specialist Dashboard (Demo)
+    </a>
+
+    <p>
+        Response target is illustrative.
+        Do not delay necessary emergency care.
+    </p>
+
+</div>
         <h3>Doctor's Decision (Demo)</h3>
 
         <div class="form-grid">
